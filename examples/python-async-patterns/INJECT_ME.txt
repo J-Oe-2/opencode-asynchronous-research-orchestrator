@@ -1,0 +1,3 @@
+Report ready at: <project-dir>/results/20260504-2245-682258e8/report.md
+OpenCode URL: http://localhost:7778
+Inject via: POST /session/:id/prompt_async
