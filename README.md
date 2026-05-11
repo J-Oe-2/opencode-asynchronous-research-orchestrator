@@ -7,6 +7,8 @@ An MCP server that runs **asynchronous, multi-angle web research** in the backgr
 
 You call `start_research("...")`, get a `job_id` back immediately, and keep working. ~30–90 seconds later (depending on `depth`), a research summary appears in your TUI as if pasted by a teammate.
 
+> **🔗 Companion project:** [**opencode-cron**](https://github.com/J-Oe-2/opencode-cron) — a scheduling MCP that pairs naturally with this one. It's the missing primitive that lets OpenCode chain async research into an autonomous loop: schedule a research call, schedule the next one to fire after it finishes, walk away. Together they turn OpenCode into a true autonomous-loop environment.
+
 > ### 🔧 This is open scaffolding, not a finished product
 >
 > The pipeline works well for the author's setup and use cases (consumer research, technical lookups, German-language fallback queries against a local Qwen3 model). It is published as **a structure to fork and tune** — not as a turnkey tool.
