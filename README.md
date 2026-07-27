@@ -165,8 +165,11 @@ If the URL doesn't match, the research still completes and `report.md` is still 
 | `SEARXNG_URL` | `http://localhost:8080/search` | SearXNG search endpoint |
 | `VLLM_URL` | `http://localhost:8000/v1` | OpenAI-compatible LLM endpoint (base, no trailing slash) |
 | `VLLM_MODEL` | `qwen3.6` | Model name your LLM endpoint expects |
+| `RESEARCH_RESULTS_DIR` | `<repo>/results` | Where run artefacts are written. Set it to keep generated output **outside the checkout**; the in-repo default is kept for backwards compatibility. |
 
-> ⚠️ Every one of these defaults is set for the author's local dev box. **You almost certainly want to override all four** in your MCP config (or by exporting them in the shell that launches OpenCode).
+> ⚠️ Every one of these defaults is set for the author's local dev box. **You almost certainly want to override all four endpoints** in your MCP config (or by exporting them in the shell that launches OpenCode).
+>
+> 💡 **Watch the two URL defaults together.** They assume a box where vLLM served `:8000` and SearXNG had `:8080`. If your OpenAI-compatible server *itself* defaults to `:8080` — mlx-lm, Ollama's `/v1`, Open WebUI — then `SEARXNG_URL` points straight at your LLM. Nothing obvious breaks: `_search()` catches the error and returns `[]`, so you get a confidently-written report with no real sources behind it. Set both explicitly.
 
 ---
 

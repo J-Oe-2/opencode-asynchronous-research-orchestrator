@@ -46,7 +46,9 @@ OPENCODE_URL = os.environ.get("OPENCODE_URL", "http://localhost:7778")
 SEARXNG_URL = os.environ.get("SEARXNG_URL", "http://localhost:8080/search")
 VLLM_URL = os.environ.get("VLLM_URL", "http://localhost:8000/v1")
 VLLM_MODEL = os.environ.get("VLLM_MODEL", "qwen3.6")
-RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+RESULTS_DIR = os.environ.get("RESEARCH_RESULTS_DIR") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "results"
+)
 SEARXNG_TIMEOUT = 5  # seconds per search call
 
 # ── Job Registry ───────────────────────────────────────────────
